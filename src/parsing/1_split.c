@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:58:22 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/15 16:45:21 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:48:51 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	arg_length(const char *str)
 	int	len;
 
 	len = 0;
-	while (str[len] && !ps_is_space(str[len]))
+	while (str[len] && !is_space(str[len]))
 		len++;
 	return (len);
 }
@@ -29,7 +29,7 @@ static int	count_arg(const char *str)
 	count = 0;
 	while (*str)
 	{
-		while (ps_is_space(*str))
+		while (is_space(*str))
 			str++;
 		if (*str)
 			count++;
@@ -45,7 +45,7 @@ static int	add_arg(char **words, int index, const char *str)
 	i = 0;
 	while (str[i])
 	{
-		while (ps_is_space(str[i]))
+		while (is_space(str[i]))
 			i++;
 		if (str[i])
 		{

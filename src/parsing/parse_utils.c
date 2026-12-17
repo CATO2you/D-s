@@ -6,13 +6,14 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:58:22 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/16 15:59:10 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:13:19 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
-int	ps_is_space(char c)
+
+int	is_space(char c)
 {
 	return (c == ' ' || (c >= '\t' && c <= '\r'));
 }
@@ -54,7 +55,7 @@ char	*copy_word(const char *str, int length)
 	word[length] = '\0';
 	return (word);
 }
-//flag
+
 void	keep_only_numbers(char **words, int first, int last)
 {
 	int	i;
@@ -74,5 +75,3 @@ void	keep_only_numbers(char **words, int first, int last)
 	}
 	words[last - first] = NULL;
 }
-//flag
-

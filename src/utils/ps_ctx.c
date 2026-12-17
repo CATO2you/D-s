@@ -1,23 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   str_utils.c                                        :+:      :+:    :+:   */
+/*   ps_ctx.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/16 18:23:37 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:58:05 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "utils.h"
+#include "parsing.h"
 
-int	ft_strcmp(const char *s1, const char *s2)
+void	ps_ctx_reset(t_flag *flag, t_bench *bench)
 {
 	int	i;
 
+	flag->mode = STRAT_ADAPTIVE;
+	flag->strat_set = 0;
+	flag->bench = 0;
 	i = 0;
-	while (s1[i] && s1[i] == s2[i])
-		i++;
-	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	while (i < OP_COUNT)
+		bench->op_counts[i++] = 0;
+	bench->total_ops = 0;
+	bench->disorder = 0.0;
+	bench->silent = 0;//flag
+	bench->strat_name = "Adaptive";
+	bench->complexity = "O(n)";
 }

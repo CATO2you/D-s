@@ -6,22 +6,16 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 14:09:20 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/15 14:11:09 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:26:50 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "stack.h"
 
-# include "stack.h"
-void	op_rra(t_ps *ps)
+void	op_r(t_stack *stack)
 {
-	
+	if (stack->size < 2)
+		return ;
+	stack->arr[stack_index(stack, stack->size)] = stack->arr[stack->head];
+	stack->head = stack_index(stack, 1);
 }
-void	op_rrb(t_ps *ps)
-{
-
-}
-void	op_rrr(t_ps *ps)
-{
-
-}
-0
