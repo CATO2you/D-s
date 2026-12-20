@@ -1,37 +1,37 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   run_strategy.c                                     :+:      :+:    :+:   */
+/*   run_mode.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adelkahl <adelkahl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/11 19:20:00 by adelkahl         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:17:21 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sort.h"
 
-void	run_strategy(t_ps *ps)
+void	run_strategy(t_flag *flag,t_bench *bench,t_stack *stack)
 {
-	if (ps->strategy == STRAT_SIMPLE)
+	if (flag->mode == STRAT_SIMPLE)
 	{
-		ps->strat_name = "Simple";
-		ps->complexity = "O(n^2)";
-		sort_simple(ps);
+		bench->strat_name = "Simple";
+		bench->complexity = "O(n^2)";
+		sort_simple(stack,bench);
 	}
-	else if (ps->strategy == STRAT_MEDIUM)
+	else if (flag->mode == STRAT_MEDIUM)
 	{
-		ps->strat_name = "Medium";
-		ps->complexity = "O(n*sqrt(n))";
-		sort_medium(ps);
+		bench->strat_name = "Medium";
+		bench->complexity = "O(n*sqrt(n))";
+		sort_medium(stack,bench);
 	}
-	else if (ps->strategy == STRAT_COMPLEX)
+	else if (flag->mode == STRAT_COMPLEX)
 	{
-		ps->strat_name = "Complex";
-		ps->complexity = "O(n log n)";
-		sort_complex(ps);
+		bench->strat_name = "Complex";
+		bench->complexity = "O(n log n)";
+		sort_complex(stack,bench);
 	}
 	else
-		sort_adaptive(ps);
+		sort_adaptive(stack,bench);
 }

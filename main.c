@@ -1,40 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   io_utils.c                                         :+:      :+:    :+:   */
+/*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adelkahl <adelkahl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/11 19:20:00 by adelkahl         ###   ########.fr       */
+/*   Updated: 2026/12/20 11:03:51 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "utils.h"
+#include "parsing.h"
+#include "sort.h"
 
-void	ft_putstr_fd(const char *s, int fd)
+int	main(int argc, char **argv)
 {
-	int	len;
+	t_flag	*flag;
+	t_bench	*bench;
+	t_stack	*a;
 
-	if (!s)
-		return ;
-	len = 0;
-	while (s[len])
-		len++;
-	write(fd, s, len);
-}
-
-void	ft_putnbr_fd(long n, int fd)
-{
-	char	c;
-
-	if (n < 0)
-	{
-		write(fd, "-", 1);
-		n = -n;
-	}
-	if (n >= 10)
-		ft_putnbr_fd(n / 10, fd);
-	c = (char)('0' + (n % 10));
-	write(fd, &c, 1);
+	if (argc <= 1)
+		return (0);
+	ps_ctx_reset(&flag, &bench);
+	a = parse_args(argc, argv, &flag);
+	if (!a)
+		return (1);
+	disor
+	run_strategy(flag,bench,a);
+	free_stack(a);
+	if (flag->bench)
+		print_bench(bench);
+	return (0);
 }

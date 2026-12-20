@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 14:09:41 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/17 17:14:42 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/19 15:38:47 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ t_stack	*stack_create(int cap)
 	return (stack);
 }
 
-void	stack_free(t_stack *stack)
+void	free_stack(t_stack *stack)
 {
 	if (!stack)
 		return ;

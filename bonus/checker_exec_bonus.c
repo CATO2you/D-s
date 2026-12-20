@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/15 16:26:12 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:52:13 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static int	exec_line(t_ps *ps, const char *op)
 		op_rr(ps);
 	else if (ft_strcmp(op, "rra") == 0)
 		op_rra(ps);
-	else if (ft_strcmp(op, "rrb") == 0)
+	else if (ft_strcmp(op, " rrb") == 0)
 		op_rrb(ps);
 	else if (ft_strcmp(op, "rrr") == 0)
 		op_rrr(ps);

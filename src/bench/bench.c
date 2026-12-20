@@ -1,17 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cli_bench.c                                        :+:      :+:    :+:   */
+/*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/15 16:29:10 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:04:46 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bench.h"
 #include "utils.h"
+
+static int 	print_kv2(const char *str, long nbr)
+{
+	if(ft_putstr_fd(str, 2) == -1 && ft_putnbr_fd(nbr, 2) == -1)
+		error_exit(1);
+	return 0;
+}
 //flag
 static void	print_pct(double ratio)
 {
@@ -30,39 +37,34 @@ static void	print_pct(double ratio)
 	ft_putstr_fd("%\n", 2);
 }
 //flag
-static void	print_kv2(const char *lbl, long val)
-{
-	ft_putstr_fd(lbl, 2);
-	ft_putnbr_fd(val, 2);
-}
 
-static void	print_ops_summary(const t_ps *ps)
+static void	print_ops_summary(const t_bench *bench)
 {
-	print_kv2("[bench] sa:  ", ps->op_counts[OP_SA]);
-	print_kv2("  sb:  ", ps->op_counts[OP_SB]);
-	print_kv2("  ss:  ", ps->op_counts[OP_SS]);
-	print_kv2("  pa:  ", ps->op_counts[OP_PA]);
-	print_kv2("  pb:  ", ps->op_counts[OP_PB]);
+	print_kv2("[bench] sa:  ", bench->op_counts[OP_SA]);
+	print_kv2("  sb:  ", bench->op_counts[OP_SB]);
+	print_kv2("  ss:  ", bench->op_counts[OP_SS]);
+	print_kv2("  pa:  ", bench->op_counts[OP_PA]);
+	print_kv2("  pb:  ", bench->op_counts[OP_PB]);
 	ft_putstr_fd("\n", 2);
-	print_kv2("[bench] ra:  ", ps->op_counts[OP_RA]);
-	print_kv2("  rb:  ", ps->op_counts[OP_RB]);
-	print_kv2("  rr:  ", ps->op_counts[OP_RR]);
-	print_kv2("  rra:  ", ps->op_counts[OP_RRA]);
-	print_kv2("  rrb:  ", ps->op_counts[OP_RRB]);
-	print_kv2("  rrr:  ", ps->op_counts[OP_RRR]);
+	print_kv2("[bench] ra:  ", bench->op_counts[OP_RA]);
+	print_kv2("  rb:  ", bench->op_counts[OP_RB]);
+	print_kv2("  rr:  ", bench->op_counts[OP_RR]);
+	print_kv2("  rra:  ", bench->op_counts[OP_RRA]);
+	print_kv2("  rrb:  ", bench->op_counts[OP_RRB]);
+	print_kv2("  rrr:  ", bench->op_counts[OP_RRR]);
 	ft_putstr_fd("\n", 2);
 }
 
-void	print_bench(const t_ps *ps)
+void	print_bench(const t_bench *bench)
 {
 	ft_putstr_fd("[bench] disorder:  ", 2);
-	print_pct(ps->disorder);
+	print_pct(bench->disorder);
 	ft_putstr_fd("[bench] strategy:  ", 2);
-	ft_putstr_fd(ps->strat_name, 2);
+	ft_putstr_fd(bench->strat_name, 2);
 	ft_putstr_fd(" / ", 2);
-	ft_putstr_fd(ps->complexity, 2);
+	ft_putstr_fd(bench->complexity, 2);
 	ft_putstr_fd("\n", 2);
-	print_kv2("[bench] total_ops: ", ps->total_ops);
+	print_kv2("[bench] total_ops: ", bench->total_ops);
 	ft_putstr_fd("\n", 2);
-	print_ops_summary(ps);
+	print_ops_summary(bench);
 }

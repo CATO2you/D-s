@@ -6,11 +6,12 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:58:22 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/17 17:13:21 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:07:14 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
+#include "utils.h"
 
 static int	is_duplicate(int *numbers, int count)
 {
@@ -24,14 +25,6 @@ static int	is_duplicate(int *numbers, int count)
 		i++;
 	}
 	return (0);
-}
-
-static void	error_exit(char **words, t_stack *stack)
-{
-	free_words(words);
-	stack_free(stack);
-	ft_putstr_fd("Error\n", 2);
-	exit(1);
 }
 
 static int	parse_int(const char *str, char **words, t_stack *stack)

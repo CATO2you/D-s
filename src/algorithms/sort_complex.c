@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adelkahl <adelkahl@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:05:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/11 20:05:00 by adelkahl         ###   ########.fr       */
+/*   Updated: 2026/12/20 11:10:46 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,41 +23,40 @@ static int	count_bits(int max_val)
 	return (bits);
 }
 
-static void	radix_pass(t_ps *ps, int n, int bit)
+static void	radix_pass(t_stack *stack_a ,t_stack *stack_b,t_bench *bench,int n, int bit)
 {
 	int	i;
-
 	i = 0;
 	while (i < n)
 	{
-		if (((stk_at(&ps->a, 0) >> bit) & 1) == 0)
-			op_pb(ps);
+		if (((stk_at(stack_a->arr, 0) >> bit) & 1) == 0)
+			op_pb(stack_a,stack_b,bench);
 		else
-			op_ra(ps);
+			op_ra(stack_a,bench);
 		i++;
 	}
-	while (ps->b.size > 0)
-		op_pa(ps);
+	while (stack_b->size > 0)
+		op_pa(stack_a,stack_b,bench);
 }
 
-void	sort_complex(t_ps *ps)
+void	sort_complex(t_stack *stack,t_bench *bench)
 {
 	int	n;
 	int	max_bits;
 	int	bit;
+	t_stack *stack_b;
 
-	n = ps->a.size;
-	if (n <= 1 || stk_is_sorted(&ps->a))
-		return ;
+	stack = stack_create(stack->cap);
+	n = stack -> size;
+	
 	if (n <= 5)
-		return (sort_small(ps));
-	if (!normalize_stack(&ps->a))
-		return ;
+		return (sort_small(stack));
 	max_bits = count_bits(n - 1);
 	bit = 0;
 	while (bit < max_bits)
 	{
-		radix_pass(ps, n, bit);
+		radix_pass(stack,stack,bench, n, bit);
 		bit++;
 	}
+	free_stack(stack_b);
 }

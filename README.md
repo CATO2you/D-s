@@ -64,7 +64,7 @@ $$\text{disorder} = \frac{|\{(i, j) : 0 \le i < j < n \land a[i] > a[j]\}|}{\bin
    - Selection/insertion-style stack sorting implemented by Person A.
 
 2. **Medium (`--medium`) — $O(n\sqrt{n})$ operations:**
-   - **Coordinate Compression:** Stack values are mapped to dense ranks `0 .. n - 1` via $O(n \log n)$ merge sort and binary search (`normalize_stack`).
+   - **Coordinate Compression:** Stack values are mapped to dense ranks `0 .. n - 1` via $O(n \log n)$ merge sort and binary search (`normalize_stacbenchbenchbenchk`).
    - **Phase 1 ($\sqrt{n}$ Chunk Push):** Ranks are partitioned into disjoint chunks of size $c = \lfloor\sqrt{2n}\rfloor$ (so $\approx \sqrt{n/2}$ chunks). Each chunk is swept from `a` to `b` in at most `a.size` forward rotations (`ra`), pushing lower-half elements to the bottom of `b` (`rb`, coalesced with `ra` into `rr` when possible) and upper-half elements to the top of `b`. Total Phase 1 operations are strictly bounded by $\approx \frac{1}{2}n\sqrt{n/2} + \frac{3}{2}n = O(n\sqrt{n})$.
    - **Phase 2 (Bounded Lookahead Extraction):** Because each chunk's upper and lower halves remain clustered at the top and bottom of `b` respectively, every target rank `n - 1 .. 0` lies within $O(\sqrt{n})$ steps of the top or bottom of `b`. A 1-step lookahead (`target - 1` encountered en route to `target`, followed by `sa`) further reduces rotations while preserving the $O(n\sqrt{n})$ worst-case bound.
 
