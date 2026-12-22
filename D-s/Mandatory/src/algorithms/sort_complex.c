@@ -1,0 +1,55 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_complex.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 20:05:00 by aymidris          #+#    #+#             */
+/*   Updated: 2026/12/22 18:12:25 by aymidris         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	count_bits(int max_val)
+{
+	int	bits;
+
+	bits = 0;
+	while ((max_val >> bits) != 0)
+		bits++;
+	return (bits);
+}
+
+static void	radix_pass(t_stack *a, t_stack *b, t_bench *bench, int bit)
+{
+	int	i;
+
+	i = a->size;
+	while (i > 0)
+	{
+		if (((stk_value(a, 0) >> bit) & 1) == 0)
+			op_pb(a, b, bench);
+		else
+			op_ra(a, bench);
+		i--;
+	}
+	while (b->size > 0)
+		op_pa(a, b, bench);
+}
+
+void	sort_complex(t_stack *a, t_stack *b, t_bench *bench)
+{
+	int	max_bits;
+	int	bit;
+
+	rank(a, b);
+	max_bits = count_bits(a->size - 1);
+	bit = 0;
+	while (bit < max_bits)
+	{
+		radix_pass(a, b, bench, bit);
+		bit++;
+	}
+}

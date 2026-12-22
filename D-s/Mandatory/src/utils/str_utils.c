@@ -1,0 +1,64 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   str_utils.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 19:20:00 by aymidris          #+#    #+#             */
+/*   Updated: 2026/12/22 18:10:23 by aymidris         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "utils.h"
+
+int	ft_strcmp(const char *s1, const char *s2)
+{
+	int	i;
+
+	i = 0;
+	while (s1[i] && s1[i] == s2[i])
+		i++;
+	return ((unsigned char) s1[i] - (unsigned char) s2[i]);
+}
+
+void	ft_putstr_fd(const char *str, int fd)
+{
+	int	len;
+
+	len = 0;
+	while (str[len])
+		len++;
+	write(fd, str, len);
+}
+
+void	ft_putnbr_fd(long n, int fd)
+{
+	char			buf[21];
+	unsigned long	value;
+	int				i;
+
+	value = n;
+	if (n < 0)
+		value = 0UL - value;
+	i = sizeof(buf);
+	buf[--i] = '0' + value % 10;
+	while (value >= 10)
+	{
+		value /= 10;
+		buf[--i] = '0' + value % 10;
+	}
+	if (n < 0)
+		buf[--i] = '-';
+	write(fd, buf + i, sizeof(buf) - i);
+}
+
+void	error_exit(char **words, t_stack *stack)
+{
+	if (words)
+		free_words(words);
+	if (stack)
+		free_stack(stack);
+	ft_putstr_fd("Error\n", 2);
+	exit(1);
+}
