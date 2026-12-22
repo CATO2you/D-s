@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 10:58:22 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/21 11:53:52 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:39:55 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,16 @@ static int	is_flag(const char *str)
 
 static int	set_strategy(t_flag *flag, int strategy)
 {
-	if (flag->mod_set)
+	if (flag->mod_set  && flag->mode != strategy)
 		return (0);
 	flag->mode = strategy;
 	flag->mod_set = 1;
 	return (1);
 }
-//Repeated flags y n??
+
 static int	read_option(const char *word, t_flag *flag)
 {
-	if (ft_strcmp(word, "--bench") == 0  && flag->bench == 0)
+	if (ft_strcmp(word, "--bench") == 0)
 	{
 		flag->bench = 1;
 		return (1);

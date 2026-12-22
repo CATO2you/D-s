@@ -6,9 +6,11 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:02:19 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/21 18:38:43 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:04:16 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 #include "push_swap.h"
 

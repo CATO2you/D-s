@@ -37,7 +37,7 @@ void	run_strategy(t_flag *flag, t_bench *bench, t_stack *a, t_stack *b)
 	if (bench->disorder == 0.0)
 		return ;
 	if (a->size <= 5)
-		sort_small(a, bench);
+		sort_small(a, b, bench);
 	else if (flag->mode == STRAT_SIMPLE)
 		sort_simple(a, b, bench);
 	else if (flag->mode == STRAT_MEDIUM)

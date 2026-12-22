@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/21 18:54:44 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/21 21:24:21 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	sort_adaptive(t_stack *a, t_stack *b, t_bench *bench)
 {
 	if (bench->disorder < 0.2)
 	{
-		bench->complexity = "O(n*sqrt(n))";
-		sort_low_disorder(a, b, bench);
+		bench->complexity = "O(n^2)";
+		sort_simple(a, b, bench);
 	}
 	else if (bench->disorder < 0.5)
 	{

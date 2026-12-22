@@ -46,8 +46,7 @@ void	sort_complex(t_stack *a, t_stack *b, t_bench *bench)
 	int	bit;
 
 	n = a->size;
-	if (!normalize_stack(a))
-		error_exit_stacks(a, b);
+	rank(a, b);
 	max_bits = count_bits(n - 1);
 	bit = 0;
 	while (bit < max_bits)

@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/21 15:12:05 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:55:02 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ static void	print_kv2(const char *str, long nbr)
 {
 	ft_putstr_fd(str, 2);
 	ft_putnbr_fd(nbr, 2);
-	//error?
 }
 
 static void	print_pct(double ratio)

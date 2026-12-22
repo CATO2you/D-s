@@ -1,9 +1,6 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "parsing.h"
-# include "bench.h"
-# include "stack.h"
 # include "utils.h"
 # include "sort.h"
 

@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:08:00 by adelkahl          #+#    #+#             */
-/*   Updated: 2026/12/21 15:55:23 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:38:55 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ double	disorder(t_stack *stack)
 
 	if (stk_is_sorted(stack))
 		return (0.0);
-	mistakes = 0;
+	i = 0;	
 	total = 0;
-	i = 0;
+	mistakes = 0;
 	while (i < stack->size)
 	{
 		j = i + 1;

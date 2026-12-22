@@ -6,7 +6,7 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 14:09:41 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/21 15:55:23 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:49:33 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	free_stack(t_stack *stack)
 	free(stack);
 }
 
-int	stk_index(const t_stack *stack, int index)//give you the index
+int	stk_index(const t_stack *stack, int index)
 {
 	int	new_index;
 
@@ -44,7 +44,7 @@ int	stk_index(const t_stack *stack, int index)//give you the index
 	return (new_index);
 }
 
-int	stk_value(const t_stack *stack, int index)// give t value in the index
+int	stk_value(const t_stack *stack, int index)
 {
 	int value;
 

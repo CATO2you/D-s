@@ -6,11 +6,11 @@
 /*   By: aymidris <aymidris@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:20:00 by aymidris          #+#    #+#             */
-/*   Updated: 2026/12/21 15:09:33 by aymidris         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:41:50 by aymidris         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+
 #include "utils.h"
 
 int	ft_strcmp(const char *s1, const char *s2)
@@ -23,18 +23,17 @@ int	ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-int	ft_putstr_fd(const char *str, int fd)
+void	ft_putstr_fd(const char *str, int fd)
 {
 	int	len;
 
 	len = 0;
 	while (str[len])
 		len++;
-	len = write(fd, str, len);
-	return (len);
+	write(fd, str, len);
 }
 
-int	ft_putnbr_fd(long n, int fd)
+void	ft_putnbr_fd(long n, int fd)
 {
 	char			buf[21];
 	unsigned long	value;
@@ -52,7 +51,7 @@ int	ft_putnbr_fd(long n, int fd)
 	}
 	if (n < 0)
 		buf[--i] = '-';
-	return (write(fd, buf + i, sizeof(buf) - i));//my hbla
+	write(fd, buf + i, sizeof(buf) - i);//my hbla
 }
 
 void	error_exit(char **words, t_stack *stack)
@@ -63,10 +62,4 @@ void	error_exit(char **words, t_stack *stack)
 		free_stack(stack);
 	ft_putstr_fd("Error\n", 2);
 	exit(1);
-}
-
-void	error_exit_stacks(t_stack *a, t_stack *b)
-{
-	free_stack(b);
-	error_exit(NULL, a);
 }
