@@ -31,7 +31,12 @@ SRCS = Mandatory/main.c \
 BONUS_SRCS = bonus/checker_bonus.c \
 	bonus/checker_exec_bonus.c
 
-HEADERS = $(wildcard include/*.h)
+HEADERS = HEADERS = include/bench.h\
+	include/parsing.h\
+	include/push_swap.h\
+	include/sort.h\
+	include/stack.h\
+	include/utils.h
 COMMON_OBJS = $(COMMON:.c=.o)
 OBJS = $(COMMON_OBJS) $(SRCS:.c=.o)
 BONUS_OBJS = $(COMMON_OBJS) $(BONUS_SRCS:.c=.o)
